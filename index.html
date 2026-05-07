@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>❄ ZIMO COIN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   ZIMO COIN — PREMIUM ICE THEME
+   Dark Navy + Platinum Silver
+═══════════════════════════════════════════════ */
+:root {
+  --ink:    #06090f;
+  --deep:   #080d18;
+  --navy:   #0b1424;
+  --panel:  rgba(255,255,255,0.032);
+  --glass:  rgba(255,255,255,0.055);
+  --rim:    rgba(180,210,255,0.12);
+  --rim2:   rgba(180,210,255,0.22);
+  --silver: #c8daf0;
+  --ice:    #e8f2ff;
+  --plat:   #f0f6ff;
+  --glow:   #5b9bd5;
+  --glow2:  #8fc8ff;
+  --gold:   #e8c97a;
+  --gold2:  #f7df8e;
+  --muted:  rgba(200,218,240,0.42);
+  --nav:    58px;
+  --hdr:    52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--ink);color:var(--ice);font-family:'DM Sans',sans-serif;overflow:hidden;user-select:none}
+
+/* ══ NOISE OVERLAY ══ */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.45;mix-blend-mode:overlay;
+}
+
+/* ══ CANVAS BG (aurora + blobs) ══ */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ══ SNOWSTORM ══ */
+#snowCanvas{position:fixed;inset:0;z-index:2;pointer-events:none}
+
+/* ══ HEADER ══ */
+.hdr{
+  position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:50;
+  background:rgba(6,9,15,0.82);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid var(--rim);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+}
+.logo{
+  font-family:'Syncopate',sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:3px;
+  background:linear-gradient(135deg,var(--silver) 0%,var(--plat) 45%,var(--glow2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo span{font-weight:400;opacity:.7}
+.hdr-chip{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(91,155,213,0.1);
+  border:1px solid rgba(91,155,213,0.25);
+  border-radius:30px;padding:5px 14px 5px 10px;
+}
+.hdr-chip .coin-ico{
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,#c8daf0,#5b9bd5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;
+}
+.hdr-chip .val{font-weight:600;font-size:14px;color:var(--ice)}
+.hdr-chip .lbl{font-size:10px;color:var(--muted);letter-spacing:.5px}
+
+/* ══ MAIN SCROLL AREA ══ */
+.main{
+  position:fixed;top:var(--hdr);left:0;right:0;bottom:var(--nav);
+  overflow-y:auto;overflow-x:hidden;z-index:10;
+  scroll-behavior:smooth;
+}
+.main::-webkit-scrollbar{display:none}
+
+/* ══ TABS ══ */
+.tab{display:none;min-height:100%;padding:16px 14px 24px}
+.tab.active{display:block}
+
+/* ══ NAV ══ */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;height:var(--nav);z-index:50;
+  background:rgba(6,9,15,0.9);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border-top:1px solid var(--rim);
+  display:flex;
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;border:none;background:none;
+  cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+  transition:color .25s;position:relative;overflow:hidden;
+}
+.nb::after{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:linear-gradient(90deg,var(--glow),var(--glow2));
+  border-radius:0 0 3px 3px;transition:width .3s ease;
+}
+.nb.on{color:var(--ice)}
+.nb.on::after{width:48px}
+.nb .ic{font-size:19px;transition:transform .25s}
+.nb.on .ic{transform:scale(1.18)}
+
+/* ══ CARDS ══ */
+.card{
+  background:var(--panel);
+  border:1px solid var(--rim);
+  border-radius:20px;padding:18px;margin-bottom:12px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,transparent 60%);
+}
+.card-lbl{
+  font-family:'Syncopate',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:3px;color:var(--glow2);text-transform:uppercase;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.card-lbl::after{content:'';flex:1;height:1px;background:var(--rim)}
+
+/* ══ HERO BALANCE ══ */
+.hero{
+  text-align:center;padding:22px 0 10px;
+}
+.hero-ico{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 14px;
+  background:linear-gradient(135deg,#1a2d4a,#0d1e36);
+  border:1px solid var(--rim2);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 40px rgba(91,155,213,.2),inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;
+}
+.hero-ico::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(var(--glow),var(--glow2),var(--silver),var(--glow));
+  z-index:-1;opacity:.4;animation:spin 6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-num{
+  font-family:'Syncopate',sans-serif;font-size:42px;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--silver),var(--plat),var(--glow2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-1px;
+}
+.hero-sub{font-size:11px;color:var(--muted);letter-spacing:3px;margin-top:7px;text-transform:uppercase}
+
+/* ══ ROWS ══ */
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(180,210,255,.06);
+}
+.row:last-child{border-bottom:none}
+.row-l{font-size:13.5px;color:var(--muted);font-weight:300}
+.row-v{font-weight:600;font-size:14px}
+.row-v.s{color:var(--silver)}
+.row-v.g{color:var(--gold)}
+
+/* ══ BUTTONS ══ */
+.btn{
+  display:block;width:100%;padding:14px;border:none;border-radius:14px;
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .2s;text-align:center;letter-spacing:.3px;
+}
+.btn-p{
+  background:linear-gradient(135deg,#1a3658 0%,#2a5285 50%,#1a3658 100%);
+  color:var(--plat);border:1px solid rgba(91,155,213,.35);
+  box-shadow:0 4px 24px rgba(91,155,213,.18),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn-p:active{transform:scale(.97);box-shadow:0 2px 12px rgba(91,155,213,.12)}
+.btn-g{
+  background:linear-gradient(135deg,#3d2e08,#7a5c15,#3d2e08);
+  color:var(--gold2);border:1px solid rgba(232,201,122,.3);
+  box-shadow:0 4px 24px rgba(232,201,122,.14),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.btn-g:active{transform:scale(.97)}
+.btn-o{
+  background:rgba(91,155,213,.07);border:1px solid var(--rim);
+  color:var(--silver);
+}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none!important}
+.mt10{margin-top:10px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+
+/* ══ LEADERBOARD ══ */
+.lb-row{
+  display:flex;align-items:center;gap:12px;padding:11px 0;
+  border-bottom:1px solid rgba(180,210,255,.06);
+}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{
+  font-family:'Syncopate',sans-serif;font-size:12px;font-weight:700;
+  min-width:30px;text-align:center;
+}
+.lb-rank.gold{color:var(--gold)}
+.lb-rank.silv{color:var(--silver)}
+.lb-rank.brnz{color:#c09a6b}
+.lb-name{flex:1;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-coin{font-size:13px;font-weight:600;color:var(--glow2)}
+
+/* ══ REFERAL ══ */
+.ref-box{
+  background:rgba(0,0,0,.35);border:1px solid var(--rim);
+  border-radius:13px;padding:13px 15px;
+  font-family:'Syncopate',sans-serif;font-size:9.5px;letter-spacing:.5px;
+  color:var(--silver);word-break:break-all;cursor:pointer;
+  transition:background .2s, border-color .2s;margin-bottom:12px;
+}
+.ref-box:active{background:rgba(91,155,213,.1);border-color:var(--rim2)}
+.ref-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(91,155,213,.1);border:1px solid var(--rim);
+  border-radius:30px;padding:5px 12px;font-size:12px;font-weight:600;
+  color:var(--silver);margin:4px;
+}
+
+/* ══ BONUS ══ */
+.timer-ring{
+  width:130px;height:130px;margin:8px auto 16px;position:relative;
+}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring .track{fill:none;stroke:rgba(91,155,213,.1);stroke-width:6}
+.timer-ring .fill{
+  fill:none;stroke:url(#tg);stroke-width:6;stroke-linecap:round;
+  transition:stroke-dashoffset 1s ease;
+}
+.timer-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.timer-val{
+  font-family:'Syncopate',sans-serif;font-size:16px;font-weight:700;
+  color:var(--glow2);line-height:1;
+}
+.timer-lbl{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+
+/* ══ SERVICES ══ */
+.svc{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--rim);
+  border-radius:18px;padding:16px 15px;margin-bottom:10px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+}
+.svc::before{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.04),transparent);
+}
+.svc:active{transform:scale(.98);border-color:var(--rim2)}
+.svc-ico{
+  width:48px;height:48px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  background:rgba(91,155,213,.08);border:1px solid var(--rim);
+}
+.svc-info{flex:1}
+.svc-name{font-weight:600;font-size:15px;color:var(--ice)}
+.svc-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+.svc-tag{
+  background:linear-gradient(135deg,#1a3658,#2a5285);
+  border:1px solid rgba(91,155,213,.3);border-radius:10px;
+  padding:6px 11px;font-size:12px;font-weight:700;color:var(--glow2);
+  white-space:nowrap;flex-shrink:0;
+}
+
+/* ══ MODAL ══ */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+  align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.modal{
+  width:100%;max-width:500px;
+  background:linear-gradient(180deg,#0e1c30,#080d18);
+  border:1px solid var(--rim);border-top:1.5px solid var(--glow);
+  border-radius:24px 24px 0 0;padding:24px 18px 40px;
+  animation:slideup .3s cubic-bezier(.2,0,0,1);
+}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-t{
+  font-family:'Syncopate',sans-serif;font-size:12px;font-weight:700;
+  color:var(--glow2);text-align:center;letter-spacing:2px;margin-bottom:20px;
+}
+.modal input{
+  width:100%;background:rgba(0,0,0,.5);
+  border:1px solid var(--rim);border-radius:13px;
+  padding:14px 15px;color:var(--ice);
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;margin-bottom:10px;transition:border-color .2s;
+}
+.modal input:focus{border-color:rgba(91,155,213,.5)}
+.modal input::placeholder{color:var(--muted)}
+.modal-note{font-size:11.5px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.modal-cancel{text-align:center;margin-top:12px}
+.modal-cancel button{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:8px 20px}
+
+/* ══ LOADING / TOAST ══ */
+.loading{text-align:center;padding:40px;color:var(--muted)}
+.spin-ring{
+  width:32px;height:32px;border:2.5px solid rgba(91,155,213,.15);
+  border-top-color:var(--glow);border-radius:50%;
+  animation:sp .8s linear infinite;margin:0 auto 12px;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;bottom:70px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:rgba(200,218,240,.95);color:#06090f;
+  font-weight:700;font-size:13px;padding:9px 22px;
+  border-radius:30px;z-index:400;opacity:0;
+  transition:all .28s;white-space:nowrap;pointer-events:none;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:rgba(220,60,60,.95);color:#fff}
+
+/* ══ CRYSTAL PARTICLES ══ */
+.crystal-burst{position:fixed;pointer-events:none;z-index:300}
+
+/* ══ GAME AREA ══ */
+#gtab{
+  padding:10px 12px;
+  display:flex;flex-direction:column;
+  height:calc(100vh - var(--hdr) - var(--nav));
+}
+.g-stats{display:flex;gap:8px;margin-bottom:10px;flex-shrink:0}
+.g-stat{
+  flex:1;text-align:center;
+  background:var(--panel);border:1px solid var(--rim);
+  border-radius:14px;padding:9px 4px;
+  position:relative;overflow:hidden;
+}
+.g-stat::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.04),transparent);
+}
+.g-stat .v{
+  font-family:'Syncopate',sans-serif;font-size:20px;font-weight:700;
+  color:var(--glow2);line-height:1;
+}
+.g-stat .l{font-size:8px;color:var(--muted);letter-spacing:1.5px;margin-top:3px;text-transform:uppercase}
+#gameCanvas{
+  flex:1;display:block;border-radius:16px;
+  border:1px solid var(--rim);width:100%;
+  touch-action:none;
+  background:radial-gradient(ellipse at 50% 0%,#0d1e36 0%,#060912 70%);
+}
+.g-foot{margin-top:10px;flex-shrink:0}
+.g-result{display:none;text-align:center}
+.g-result.on{display:block}
+.g-res-num{
+  font-family:'Syncopate',sans-serif;font-size:48px;font-weight:700;
+  color:var(--gold);line-height:1;margin:6px 0;
+  text-shadow:0 0 30px rgba(232,201,122,.4);
+}
+.g-res-sub{font-size:12px;color:var(--muted);letter-spacing:1px}
+.g-res-added{font-size:13px;font-weight:600;color:var(--glow2);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- Aurora BG -->
+<canvas id="bgCanvas"></canvas>
+<!-- Snow -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Header -->
+<header class="hdr">
+  <div class="logo">❄ <span>ZIMO</span> COIN</div>
+  <div class="hdr-chip">
+    <div class="coin-ico">❄</div>
+    <div class="val" id="hBal">0</div>
+    <div class="lbl">COIN</div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- 🎮 GAME -->
+  <div class="tab active" id="tab-game">
+    <div id="gtab">
+      <div class="g-stats">
+        <div class="g-stat"><div class="v" id="gTimer">30</div><div class="l">Vaqt</div></div>
+        <div class="g-stat"><div class="v" id="gScore">0</div><div class="l">Coin</div></div>
+        <div class="g-stat"><div class="v" id="gLimit">—</div><div class="l">Limit</div></div>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+      <div class="g-foot">
+        <div id="gStart">
+          <button class="btn btn-p" id="startBtn" onclick="startGame()">❄ O'yinni boshlash</button>
+          <div style="text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px" id="limitInfo"></div>
+        </div>
+        <div class="g-result" id="gResult">
+          <div class="g-res-sub">NATIJA</div>
+          <div class="g-res-num" id="rScore">0</div>
+          <div class="g-res-added" id="rAdded"></div>
+          <button class="btn btn-p mt14" onclick="resetGame()">↺ Qayta o'ynash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💰 BALANCE -->
+  <div class="tab" id="tab-balance">
+    <div class="card" style="margin-bottom:14px">
+      <div class="hero">
+        <div class="hero-ico"><span style="font-size:28px">❄</span></div>
+        <div class="hero-num" id="bNum">0</div>
+        <div class="hero-sub">Zimo Coin</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Hisob</div>
+      <div class="row"><span class="row-l">👤 Ism</span><span class="row-v s" id="bName">—</span></div>
+      <div class="row"><span class="row-l">🆔 ID</span><span class="row-v s" id="bId">—</span></div>
+      <div class="row"><span class="row-l">💰 Coin</span><span class="row-v g" id="bCoin">0</span></div>
+      <div class="row"><span class="row-l">🎮 O'yin limiti</span><span class="row-v s" id="bGame">—</span></div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Reyting</div>
+      <div id="lbList"><div class="loading"><div class="spin-ring"></div>Yuklanmoqda...</div></div>
+    </div>
+  </div>
+
+  <!-- 🔗 REFERAL -->
+  <div class="tab" id="tab-referal">
+    <div class="card" style="text-align:center;padding:28px 18px">
+      <div style="font-size:56px;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(91,155,213,.4))">👥</div>
+      <div style="font-family:'Syncopate',sans-serif;font-size:14px;font-weight:700;color:var(--plat);margin-bottom:8px">Do'stlarni taklif qil</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Har bir referal uchun coin oling</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Mukofot</div>
+      <div class="row">
+        <span class="row-l">🇺🇿 O'zbek raqam (+998)</span>
+        <span class="row-v g">+50 coin</span>
+      </div>
+      <div class="row">
+        <span class="row-l">🌍 Boshqa raqamlar</span>
+        <span class="row-v s">+20 coin</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Sizning havola</div>
+      <div class="ref-box" id="refBox" onclick="copyRef()">Yuklanmoqda...</div>
+      <button class="btn btn-p" onclick="copyRef()">Nusxalash</button>
+      <button class="btn btn-o mt10" onclick="shareRef()">Ulashish</button>
+    </div>
+  </div>
+
+  <!-- 🎁 BONUS -->
+  <div class="tab" id="tab-bonus">
+    <div class="card" style="text-align:center">
+      <div class="card-lbl" style="justify-content:center;margin-bottom:18px">Kunlik Bonus</div>
+      <svg id="bonusSvg" style="display:none"></svg>
+      <div class="timer-ring" id="timerRing" style="display:none">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <defs>
+            <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5b9bd5"/>
+              <stop offset="100%" stop-color="#8fc8ff"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="65" cy="65" r="58"/>
+          <circle class="fill" id="timerArc" cx="65" cy="65" r="58"
+            stroke-dasharray="364.4" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-val" id="timerVal">00:00:00</div>
+          <div class="timer-lbl">QOLDI</div>
+        </div>
+      </div>
+      <div id="bonusArea"><div class="loading"><div class="spin-ring"></div></div></div>
+      <div style="font-family:'Syncopate',sans-serif;font-size:22px;font-weight:700;color:var(--gold);margin:10px 0;text-shadow:0 0 20px rgba(232,201,122,.3)">+10 COIN</div>
+      <div style="font-size:11px;color:var(--muted);letter-spacing:1.5px">HAR 24 SOATDA</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Coin Manbalari</div>
+      <div class="row"><span class="row-l">🎮 O'yin (kunlik max)</span><span class="row-v g">100 coin</span></div>
+      <div class="row"><span class="row-l">🎁 Kunlik bonus</span><span class="row-v g">+10 coin</span></div>
+      <div class="row"><span class="row-l">🔗 Referal (UZ)</span><span class="row-v g">+50 coin</span></div>
+      <div class="row"><span class="row-l">🔗 Referal (boshqa)</span><span class="row-v s">+20 coin</span></div>
+    </div>
+  </div>
+
+  <!-- 🛍 XIZMATLAR -->
+  <div class="tab" id="tab-xizmat">
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-lbl">Balans</div>
+      <div style="font-family:'Syncopate',sans-serif;font-size:28px;font-weight:700;text-align:center;padding:8px 0;
+        background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;background-clip:text;">
+        <span id="svBal">0</span>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted);letter-spacing:2px">ZIMO COIN</div>
+    </div>
+    <div class="svc" onclick="openOrder('sub')">
+      <div class="svc-ico">👤</div>
+      <div class="svc-info">
+        <div class="svc-name">Instagram Obunachi</div>
+        <div class="svc-desc">100 ta haqiqiy obunachi</div>
+      </div>
+      <div class="svc-tag">500</div>
+    </div>
+    <div class="svc" onclick="openOrder('like')">
+      <div class="svc-ico">❤️</div>
+      <div class="svc-info">
+        <div class="svc-name">Instagram Like</div>
+        <div class="svc-desc">300 ta like</div>
+      </div>
+      <div class="svc-tag">500</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Nav -->
+<nav class="nav">
+  <button class="nb on" onclick="goTab('game',this)"><span class="ic">🎮</span>O'yin</button>
+  <button class="nb"    onclick="goTab('balance',this)"><span class="ic">💰</span>Balans</button>
+  <button class="nb"    onclick="goTab('referal',this)"><span class="ic">🔗</span>Referal</button>
+  <button class="nb"    onclick="goTab('bonus',this)"><span class="ic">🎁</span>Bonus</button>
+  <button class="nb"    onclick="goTab('xizmat',this)"><span class="ic">🛍</span>Xizmat</button>
+</nav>
+
+<!-- Order Modal -->
+<div class="overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-t" id="mTitle">BUYURTMA</div>
+    <input type="url" id="mLink" placeholder="https://instagram.com/..." autocomplete="off">
+    <div class="modal-note" id="mDesc"></div>
+    <button class="btn btn-g" onclick="submitOrder()">✓ Buyurtma — 500 coin</button>
+    <div class="modal-cancel"><button onclick="closeOrder()">Bekor qilish</button></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════════════════════════
+const API      = "https://GrogramUz.pythonanywhere.com";
+const tg       = window.Telegram?.WebApp;
+const initData = tg?.initData || "";
+const tgUser   = tg?.initDataUnsafe?.user || {};
+
+if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#06090f");tg.setBackgroundColor?.("#06090f")}
+
+// ══════════════════════════════════════════════════════════
+// AURORA BACKGROUND
+// ══════════════════════════════════════════════════════════
+(function(){
+  const c = document.getElementById("bgCanvas");
+  const ctx = c.getContext("2d");
+  let t = 0;
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  resize(); window.addEventListener("resize",resize);
+  const blobs = [
+    {x:.2,y:.3,r:.4,h:210,s:.0003},
+    {x:.8,y:.6,r:.35,h:230,s:.0004},
+    {x:.5,y:.8,r:.45,h:200,s:.00025},
+  ];
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    blobs.forEach(b=>{
+      const x = c.width*(b.x+Math.sin(t*b.s*7)*0.06);
+      const y = c.height*(b.y+Math.cos(t*b.s*5)*0.05);
+      const r = Math.min(c.width,c.height)*b.r;
+      const g = ctx.createRadialGradient(x,y,0,x,y,r);
+      const a = 0.06+Math.sin(t*b.s)*0.02;
+      g.addColorStop(0,`hsla(${b.h+t*b.s*20},60%,45%,${a})`);
+      g.addColorStop(1,"transparent");
+      ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+    });
+    t++; requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ══════════════════════════════════════════════════════════
+// SNOWSTORM
+// ══════════════════════════════════════════════════════════
+(function(){
+  const c = document.getElementById("snowCanvas");
+  const ctx = c.getContext("2d");
+  let W,H;
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize(); window.addEventListener("resize",resize);
+
+  const COUNT = 80;
+  const flakes = Array.from({length:COUNT},()=>({
+    x:Math.random()*1000,y:Math.random()*1000,
+    r:0.5+Math.random()*2.2,
+    vx:(Math.random()-.5)*0.5,
+    vy:0.4+Math.random()*1.2,
+    op:0.08+Math.random()*0.28,
+    crystal:Math.random()<0.15,
+    angle:Math.random()*Math.PI*2,
+    da:(Math.random()-.5)*0.01,
+  }));
+
+  function drawCrystal(ctx,x,y,r,op){
+    ctx.save(); ctx.globalAlpha=op;
+    ctx.strokeStyle=`rgba(180,210,255,${op})`;
+    ctx.lineWidth=0.5;
+    for(let i=0;i<6;i++){
+      ctx.save();ctx.translate(x,y);ctx.rotate(i*Math.PI/3);
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,r*2.5);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,r);ctx.lineTo(r*.5,r*.6);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,r);ctx.lineTo(-r*.5,r*.6);ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    flakes.forEach(f=>{
+      f.x+=f.vx; f.y+=f.vy; f.angle+=f.da;
+      if(f.y>H+10){f.y=-10;f.x=Math.random()*W}
+      if(f.x<-10)f.x=W+10; if(f.x>W+10)f.x=-10;
+      if(f.crystal){
+        drawCrystal(ctx,f.x,f.y,f.r*2,f.op*.6);
+      } else {
+        ctx.save(); ctx.globalAlpha=f.op;
+        ctx.fillStyle=`rgba(200,218,240,1)`;
+        ctx.shadowColor="rgba(144,200,255,0.6)";
+        ctx.shadowBlur=f.r*3;
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// ══════════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════════
+let udata = null, curSvc = null, bonusTick = null;
+
+async function api(method,path,body=null){
+  try{
+    const r = await fetch(API+path,{
+      method,
+      headers:{"Content-Type":"application/json","X-Init-Data":initData},
+      body:body?JSON.stringify(body):undefined
+    });
+    return await r.json();
+  }catch{return{error:"network"}}
+}
+
+function toast(msg,isErr=false,ms=2400){
+  const el=document.getElementById("toast");
+  el.textContent=msg;
+  el.className="toast on"+(isErr?" err":"");
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.className="toast",ms);
+}
+
+// Crystal burst on catch
+function burst(x,y,gold=false){
+  for(let i=0;i<12;i++){
+    const d=document.createElement("div");
+    const angle=Math.random()*Math.PI*2;
+    const speed=40+Math.random()*80;
+    const size=2+Math.random()*5;
+    const col=gold?`rgba(232,201,122,${0.6+Math.random()*.4})`:`rgba(91,155,213,${0.5+Math.random()*.5})`;
+    d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${size}px;height:${size}px;
+      border-radius:50%;background:${col};pointer-events:none;z-index:300;
+      box-shadow:0 0 ${size*2}px ${col};`;
+    document.body.appendChild(d);
+    const tx=Math.cos(angle)*speed, ty=Math.sin(angle)*speed;
+    d.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${tx}px,${ty}px)`,opacity:0}
+    ],{duration:600+Math.random()*400,easing:"cubic-bezier(0,0,.2,1)"})
+    .onfinish=()=>d.remove();
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════════
+function goTab(name,btn){
+  document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));
+  document.querySelectorAll(".nb").forEach(e=>e.classList.remove("on"));
+  document.getElementById("tab-"+name).classList.add("active");
+  btn.classList.add("on");
+  if(name==="balance")loadLB();
+  if(name==="bonus")loadBonus();
+  if(name==="xizmat"&&udata)document.getElementById("svBal").textContent=udata.coin;
+}
+
+// ══════════════════════════════════════════════════════════
+// LOAD USER
+// ══════════════════════════════════════════════════════════
+async function loadUser(){
+  const d=await api("GET","/api/user");
+  if(d.error){
+    if(d.error==="not_registered")
+      toast("❌ Avval botdan /start bilan ro'yxatdan o'ting!",true,7000);
+    return;
+  }
+  udata=d;
+  sync(d.coin);
+  document.getElementById("bName").textContent=d.full_name||tgUser.first_name||"—";
+  document.getElementById("bId").textContent=d.user_id;
+  document.getElementById("bCoin").textContent=d.coin+" coin";
+  document.getElementById("bGame").textContent=d.game_remaining+"/"+d.game_max;
+  document.getElementById("refBox").textContent=d.ref_link;
+  document.getElementById("gLimit").textContent=d.game_remaining;
+  refreshBtn();
+}
+
+function sync(coin){
+  document.getElementById("hBal").textContent=coin;
+  document.getElementById("bNum").textContent=coin;
+  document.getElementById("bCoin").textContent=coin+" coin";
+  document.getElementById("svBal").textContent=coin;
+}
+
+function refreshBtn(){
+  if(!udata)return;
+  const btn=document.getElementById("startBtn");
+  const info=document.getElementById("limitInfo");
+  if(udata.game_remaining<=0){
+    btn.disabled=true;btn.textContent="⛔ Kunlik limit tugadi";
+    info.textContent="Ertaga qayta keling!";
+  } else {
+    btn.disabled=false;btn.textContent="❄ O'yinni boshlash";
+    info.textContent=`Bugungi limit: ${udata.game_remaining} coin qoldi`;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════════════════════════════
+async function loadLB(){
+  const d=await api("GET","/api/leaderboard");
+  const el=document.getElementById("lbList");
+  if(!d.leaderboard?.length){el.innerHTML='<div class="loading" style="padding:20px">Ma\'lumot yo\'q</div>';return}
+  const medals=["🥇","🥈","🥉"];
+  const cls=i=>i===0?"gold":i===1?"silv":i===2?"brnz":"";
+  el.innerHTML=d.leaderboard.map((u,i)=>`
+    <div class="lb-row">
+      <div class="lb-rank ${cls(i)}">${i<3?medals[i]:"#"+(i+1)}</div>
+      <div class="lb-name">${u.full_name||u.username||"Noma'lum"}</div>
+      <div class="lb-coin">❄ ${u.coin}</div>
+    </div>`).join("");
+}
+
+// ══════════════════════════════════════════════════════════
+// BONUS
+// ══════════════════════════════════════════════════════════
+const CIRC=364.4;
+async function loadBonus(){
+  if(!udata)await loadUser();
+  if(!udata)return;
+  clearInterval(bonusTick);
+  document.getElementById("timerRing").style.display="none";
+  if(udata.bonus_available){
+    showBonusBtn();
+  } else {
+    document.getElementById("timerRing").style.display="block";
+    let left=udata.bonus_wait_sec;
+    renderTimer(left);
+    bonusTick=setInterval(()=>{
+      left--;
+      if(left<=0){clearInterval(bonusTick);udata.bonus_available=true;
+        document.getElementById("timerRing").style.display="none";showBonusBtn();return;}
+      renderTimer(left);
+    },1000);
+  }
+}
+function renderTimer(sec){
+  const h=String(Math.floor(sec/3600)).padStart(2,"0");
+  const m=String(Math.floor((sec%3600)/60)).padStart(2,"0");
+  const s=String(sec%60).padStart(2,"0");
+  document.getElementById("timerVal").textContent=`${h}:${m}:${s}`;
+  const pct=sec/86400;
+  document.getElementById("timerArc").style.strokeDashoffset=CIRC*pct;
+  document.getElementById("bonusArea").innerHTML="";
+}
+function showBonusBtn(){
+  document.getElementById("bonusArea").innerHTML=
+    `<button class="btn btn-g" onclick="claimBonus()" style="margin-bottom:12px">🎁 Bonus olish (+10 coin)</button>`;
+}
+async function claimBonus(){
+  const d=await api("POST","/api/bonus");
+  if(d.error){toast("⏳ Hali vaqt bo'lmagan!",true);return;}
+  udata.coin=d.coin; udata.bonus_available=false; sync(d.coin);
+  toast("🎁 +"+d.added+" coin olindi!");
+  document.getElementById("timerRing").style.display="block";
+  document.getElementById("bonusArea").innerHTML="";
+  let left=86400; renderTimer(left);
+  bonusTick=setInterval(()=>{left--;if(left<=0){clearInterval(bonusTick);return;}renderTimer(left);},1000);
+  burst(innerWidth/2,innerHeight/2,true);
+}
+
+// ══════════════════════════════════════════════════════════
+// REFERAL
+// ══════════════════════════════════════════════════════════
+function copyRef(){
+  const link=document.getElementById("refBox").textContent;
+  if(!link||link==="Yuklanmoqda...")return;
+  navigator.clipboard?.writeText(link).then(()=>toast("✓ Nusxalandi!"))
+    .catch(()=>{const t=document.createElement("textarea");t.value=link;
+      document.body.appendChild(t);t.select();document.execCommand("copy");
+      document.body.removeChild(t);toast("✓ Nusxalandi!");});
+}
+function shareRef(){
+  const link=document.getElementById("refBox").textContent;
+  if(navigator.share)navigator.share({title:"❄ Zimo Coin",url:link});
+  else copyRef();
+}
+
+// ══════════════════════════════════════════════════════════
+// SERVICES
+// ══════════════════════════════════════════════════════════
+function openOrder(svc){
+  curSvc=svc;
+  document.getElementById("mTitle").textContent=svc==="sub"?"INSTAGRAM OBUNACHI":"INSTAGRAM LIKE";
+  document.getElementById("mDesc").textContent=svc==="sub"
+    ?"Instagram profil linkini kiriting. 100 ta obunachi qo'shiladi."
+    :"Instagram post linkini kiriting. 300 ta like qo'shiladi.";
+  document.getElementById("mLink").value="";
+  document.getElementById("orderModal").classList.add("open");
+}
+function closeOrder(){document.getElementById("orderModal").classList.remove("open");curSvc=null;}
+async function submitOrder(){
+  const link=document.getElementById("mLink").value.trim();
+  if(!link.includes("instagram.com")){toast("❌ Instagram linki kiriting!",true);return;}
+  if(!curSvc)return;
+  const d=await api("POST","/api/order",{service:curSvc,link});
+  if(d.error==="insufficient"){toast(`❌ Yetarli coin yo'q! Kerak:500, sizda:${d.have}`,true);closeOrder();return;}
+  if(d.error){toast("❌ Xatolik!",true);return;}
+  closeOrder();
+  if(udata){udata.coin=d.coin;sync(d.coin);}
+  toast(`✓ Buyurtma #${d.order_id} qabul qilindi!`,false,3500);
+}
+
+// ══════════════════════════════════════════════════════════
+// GAME — PREMIUM FALLING CRYSTALS
+// ══════════════════════════════════════════════════════════
+const cvs=document.getElementById("gameCanvas");
+const ctx=cvs.getContext("2d");
+
+let gameOn=false,gTimer=30,gScore=0;
+let coins=[],parts=[],gAnim=null,gIntvl=null;
+let lastSpawn=0,spawnGap=1000;
+let basket={x:0,w:90,h:14};
+let waveT=0;
+
+function sizeCanvas(){
+  const gt=document.getElementById("gtab");
+  const gs=document.querySelector(".g-stats");
+  const gf=document.querySelector(".g-foot");
+  const W=gt.clientWidth-24;
+  const H=gt.clientHeight-gs.offsetHeight-gf.offsetHeight-24;
+  cvs.width=W; cvs.height=Math.max(H,180);
+  basket.x=cvs.width/2-basket.w/2;
+}
+
+function startGame(){
+  if(udata&&udata.game_remaining<=0){toast("⛔ Kunlik limit!",true);return;}
+  gameOn=true;gScore=0;gTimer=30;coins=[];parts=[];lastSpawn=0;waveT=0;
+  document.getElementById("gStart").style.display="none";
+  document.getElementById("gResult").classList.remove("on");
+  document.getElementById("gTimer").textContent="30";
+  document.getElementById("gScore").textContent="0";
+  sizeCanvas();
+  basket.x=cvs.width/2-basket.w/2;
+  gIntvl=setInterval(()=>{gTimer--;document.getElementById("gTimer").textContent=gTimer;if(gTimer<=0)endGame();},1000);
+  gAnim=requestAnimationFrame(gameLoop);
+}
+
+function resetGame(){
+  document.getElementById("gResult").classList.remove("on");
+  document.getElementById("gStart").style.display="block";
+  refreshBtn();
+}
+
+function endGame(){
+  gameOn=false;clearInterval(gIntvl);cancelAnimationFrame(gAnim);
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  document.getElementById("rScore").textContent=gScore;
+  document.getElementById("gResult").classList.add("on");
+  if(gScore>0&&initData){
+    api("POST","/api/game",{score:gScore}).then(d=>{
+      if(d.added!==undefined){
+        document.getElementById("rAdded").textContent=
+          d.added>0?`✓ +${d.added} coin qo'shildi`:"⛔ Kunlik limit to'ldi";
+        if(udata){udata.coin=d.coin;udata.game_remaining=d.game_remaining;
+          sync(d.coin);document.getElementById("gLimit").textContent=d.game_remaining;
+          document.getElementById("bGame").textContent=d.game_remaining+"/"+udata.game_max;}
+      }
+    });
+  } else {
+    document.getElementById("rAdded").textContent="⚠ Telegram orqali oching";
+  }
+}
+
+// ── Draw helpers ──
+function drawBasket(){
+  const by=cvs.height-34, bx=basket.x, bw=basket.w, bh=basket.h;
+  // Glow under basket
+  const gg=ctx.createRadialGradient(bx+bw/2,by+bh,0,bx+bw/2,by+bh,bw*.7);
+  gg.addColorStop(0,"rgba(91,155,213,0.22)");gg.addColorStop(1,"transparent");
+  ctx.fillStyle=gg;ctx.fillRect(bx-30,by,bw+60,30);
+
+  // Basket body
+  const g=ctx.createLinearGradient(bx,by,bx,by+bh);
+  g.addColorStop(0,"rgba(143,200,255,0.9)");
+  g.addColorStop(0.4,"rgba(91,155,213,0.85)");
+  g.addColorStop(1,"rgba(40,80,140,0.7)");
+  ctx.save();ctx.shadowColor="rgba(91,155,213,0.7)";ctx.shadowBlur=18;
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,7);ctx.fill();
+
+  // Ice shimmer
+  ctx.strokeStyle="rgba(240,246,255,0.55)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(bx+1,by+1,bw-2,4,5);ctx.stroke();
+  ctx.shadowBlur=0;ctx.restore();
+}
+
+function drawCoin(c){
+  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.spin);
+  ctx.shadowColor=c.gold?"rgba(232,201,122,0.8)":"rgba(91,155,213,0.8)";
+  ctx.shadowBlur=16+Math.sin(c.glow)*6;
+
+  // Body
+  const r=c.r, g=ctx.createRadialGradient(-r*.3,-r*.3,0,0,0,r);
+  if(c.gold){g.addColorStop(0,"#fff9e0");g.addColorStop(.5,"#f0d060");g.addColorStop(1,"#9a6c10");}
+  else{g.addColorStop(0,"#e8f2ff");g.addColorStop(.4,"#8fc8ff");g.addColorStop(1,"#1a4070");}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
+
+  // Rim
+  ctx.strokeStyle=c.gold?"rgba(255,220,100,0.6)":"rgba(180,220,255,0.5)";
+  ctx.lineWidth=1;ctx.stroke();
+
+  // Crystal facet lines
+  ctx.save();ctx.globalAlpha=0.35;ctx.strokeStyle=c.gold?"#fff":"rgba(180,220,255,0.9)";ctx.lineWidth=0.5;
+  for(let i=0;i<3;i++){
+    const a=i*Math.PI*2/3;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r*.8,Math.sin(a)*r*.8);ctx.stroke();
+  }
+  ctx.restore();
+
+  // Snowflake icon
+  ctx.globalAlpha=0.75;
+  ctx.font=`bold ${Math.floor(r*1.1)}px serif`;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="rgba(255,255,255,0.9)";
+  ctx.fillText("❄",0,1);
+  ctx.restore();
+}
+
+function spawnParts(x,y,gold){
+  for(let i=0;i<14;i++){
+    const a=Math.random()*Math.PI*2, speed=3+Math.random()*7;
+    parts.push({
+      x,y,
+      vx:Math.cos(a)*speed, vy:Math.sin(a)*speed-2,
+      vy0:Math.sin(a)*speed-2,
+      r:1.5+Math.random()*4,
+      life:1,
+      col:gold?`rgba(232,201,122,1)`:`rgba(91,155,213,1)`,
+      type:Math.random()<0.3?"crystal":"dot"
+    });
+  }
+}
+
+function drawPart(p){
+  ctx.save();ctx.globalAlpha=p.life;
+  if(p.type==="crystal"){
+    ctx.strokeStyle=p.col;ctx.lineWidth=0.7;
+    ctx.shadowColor=p.col;ctx.shadowBlur=4;
+    for(let i=0;i<4;i++){
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(i*Math.PI/4);
+      ctx.beginPath();ctx.moveTo(0,-p.r*2);ctx.lineTo(0,p.r*2);ctx.stroke();
+      ctx.restore();
+    }
+  } else {
+    ctx.fillStyle=p.col;ctx.shadowColor=p.col;ctx.shadowBlur=6;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+
+// ── Game loop ──
+function gameLoop(ts){
+  if(!gameOn)return;
+  const W=cvs.width, H=cvs.height;
+  waveT+=0.02;
+
+  // Clear
+  ctx.clearRect(0,0,W,H);
+
+  // BG grid lines
+  ctx.save();ctx.globalAlpha=0.04;ctx.strokeStyle="#8fc8ff";ctx.lineWidth=1;
+  for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.restore();
+
+  // Spawn
+  if(ts-lastSpawn>spawnGap){
+    const r=16+Math.random()*10;
+    coins.push({
+      x:r+Math.random()*(W-r*2), y:-r,
+      r, vy:2.5+Math.random()*3.5,
+      spin:Math.random()*Math.PI*2, dSpin:(Math.random()-.5)*0.05,
+      gold:Math.random()<0.2, glow:Math.random()*Math.PI*2
+    });
+    lastSpawn=ts; spawnGap=650+Math.random()*750;
+  }
+
+  // Basket
+  drawBasket();
+  const by=cvs.height-34, bx=basket.x, bw=basket.w, bh=basket.h;
+
+  // Coins
+  coins=coins.filter(c=>{
+    c.y+=c.vy; c.spin+=c.dSpin; c.glow+=0.08;
+    // Hit
+    if(c.y+c.r>by&&c.y-c.r<by+bh&&c.x>bx-c.r&&c.x<bx+bw+c.r){
+      gScore++; document.getElementById("gScore").textContent=gScore;
+      const rect=cvs.getBoundingClientRect();
+      const scaleX=rect.width/W, scaleY=rect.height/cvs.height;
+      burst(rect.left+c.x*scaleX, rect.top+c.y*scaleY, c.gold);
+      spawnParts(c.x,c.y,c.gold);
+      return false;
+    }
+    if(c.y>H+c.r)return false;
+    drawCoin(c); return true;
+  });
+
+  // Particles
+  parts=parts.filter(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.25; p.life-=.045;
+    if(p.life<=0)return false;
+    drawPart(p); return true;
+  });
+
+  gAnim=requestAnimationFrame(gameLoop);
+}
+
+// ── Basket controls ──
+function moveBasket(cx){
+  const rect=cvs.getBoundingClientRect();
+  const scaleX=cvs.width/rect.width;
+  const x=(cx-rect.left)*scaleX;
+  basket.x=Math.max(0,Math.min(cvs.width-basket.w,x-basket.w/2));
+}
+cvs.addEventListener("touchstart",e=>{e.preventDefault();moveBasket(e.touches[0].clientX)},{passive:false});
+cvs.addEventListener("touchmove",e=>{e.preventDefault();moveBasket(e.touches[0].clientX)},{passive:false});
+cvs.addEventListener("mousemove",e=>moveBasket(e.clientX));
+window.addEventListener("resize",()=>{if(gameOn)sizeCanvas();});
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+sizeCanvas();
+loadUser();
+</script>
+</body>
+</html>
